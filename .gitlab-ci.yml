@@ -1,0 +1,20 @@
+image: maven:3.9.9-eclipse-temurin-17
+
+stages:
+  - test
+
+cache:
+  paths:
+    - .m2/repository
+
+before_script:
+  - apt-get update && apt-get install -y chromium-driver chromium
+
+test_ui:
+  stage: test
+  script:
+    - mvn clean test -B
+  artifacts:
+    when: always
+    paths:
+      - target/cucumber-report.html
