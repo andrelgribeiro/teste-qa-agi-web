@@ -16,6 +16,7 @@ public class BlogPage {
     private By searchIcon = By.cssSelector(".ast-header-search .slide-search");
     private By searchInput = By.cssSelector("input[type='search']");
     private By resultContainer = By.cssSelector(".site-main");
+    private By resultEmptyContainer = By.cssSelector("no-results.not-found");
 
     public BlogPage(WebDriver driver) {
         this.driver = driver;
@@ -23,10 +24,22 @@ public class BlogPage {
     }
 
     public void open() {
+        driver.get("https://blogdoagi.com.br/");
         driver.get("https://blogdoagi.com.br/servicos/");
+        try {
+            Thread.sleep(4000); // espera 3 segundos
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
     }
 
     public By getArtigos() {
+        try {
+            Thread.sleep(2000); // espera 3 segundos
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
         return By.cssSelector("article"); // ou o seletor correto dos posts
     }
 

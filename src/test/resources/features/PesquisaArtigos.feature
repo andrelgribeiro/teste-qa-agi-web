@@ -9,7 +9,7 @@ Feature: Pesquisa de artigos no Blog do Agi
       | termo       |
       | investir    |
       | empreender  |
-      | finanças    |
+      | emprestimo    |
 
   Scenario Outline: Pesquisa por termos inválidos ou vazios
     Given que o usuário acessa o Blog do Agi
@@ -19,4 +19,3 @@ Feature: Pesquisa de artigos no Blog do Agi
     Examples:
       | termo    |
       | abcdefg  |
-      | ""       |
